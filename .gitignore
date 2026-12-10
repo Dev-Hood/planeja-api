@@ -5,7 +5,6 @@
 # Build output
 target/
 
-# Local H2 database files
-data/
-*.mv.db
+# Local H2 data outside the project folder and H2 trace logs
+/data/
 *.trace.db

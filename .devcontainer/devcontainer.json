@@ -1,0 +1,27 @@
+{
+  "name": "planeja-api",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "25",
+      "jdkDistro": "tem",
+      "installMaven": "false"
+    }
+  },
+  "remoteEnv": {
+    "SPRING_DATASOURCE_URL": "jdbc:h2:file:${containerWorkspaceFolder}/planeja-api/data/planeja-db"
+  },
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "planeja-api", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "cd planeja-api && chmod +x mvnw && ./mvnw -B -q dependency:go-offline",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack"
+      ]
+    }
+  }
+}

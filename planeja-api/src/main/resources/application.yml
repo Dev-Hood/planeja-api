@@ -2,7 +2,7 @@ spring:
   application:
       name: planeja-api
   datasource:
-    url: jdbc:h2:file:./data/planeja-db
+    url: jdbc:h2:file:./planeja-api/data/planeja-db
     driver-class-name: org.h2.Driver
     username: sa
     password: sa
